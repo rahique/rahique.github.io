@@ -1,6 +1,6 @@
 /* Portrait sakura (p5.js): on hover the drawing gives way to the real photograph
-   (img/rahique-photo.webp, cut to the drawing's exact outline) inside a soft circle around the pointer,
-   fading slowly back to the drawing behind it, while sakura petals peel off and drift away.
+   (img/rahique-photo.webp, cut to the drawing's frame; a lighter -sm copy on phones) inside a soft circle
+   that follows the pointer and fades back to the drawing when it leaves, while sakura petals peel off and drift away.
    p5 loads only when needed: after idle on a mouse, on the first tap on touch. */
 (() => {
   // the cut-out sampled to 60x138 cells (0 = transparent or floor shadow, 1..24 = grey level), baked in so no pixel read is needed
@@ -24,7 +24,10 @@
   let ptr = null, burst = null, tap = null, moved = 0;
   // the photograph the drawing was made from, fetched once the portrait comes alive
   const photo = new Image(); photo.decoding = 'async';
-  const fetchPhoto = () => { if (!photo.src) photo.src = 'img/rahique-photo.webp'; };
+  // both are cut from img/rahique-fullbody.png to the drawing's 452x1044 frame (crop 1512x3433 at 657,262):
+  // 904 wide for a mouse, 600 wide (about a third of the weight) on phones and when data is being saved
+  const small = !fine || (navigator.connection && navigator.connection.saveData);
+  const fetchPhoto = () => { if (!photo.src) photo.src = small ? 'img/rahique-photo-sm.webp' : 'img/rahique-photo.webp'; };
   const local = (e) => { const b = box.getBoundingClientRect(); return { x: e.clientX - b.left + 140, y: e.clientY - b.top + 140 }; };
 
   function start() {
@@ -40,7 +43,7 @@
       const RAD = parseFloat(getComputedStyle(box).borderRadius) || 0;                   // room around the picture for petals to fly into
       const cells = Uint8Array.from(atob(MAP), (ch) => ch.charCodeAt(0));
       const PINKS = [[255, 205, 220], [247, 168, 192], [238, 143, 172], [252, 222, 231]];
-      let trail = null, tl = null, glow = 0, parts = [], flying = [], W = 0, H = 0, cw = 0, live = false, set = false, ctx, dpr = 1, hole, sprites = [], greys = [];
+      let trail = null, tl = null, vis = 0, sx = 0, sy = 0, hold = 0, parts = [], flying = [], W = 0, H = 0, cw = 0, live = false, set = false, ctx, dpr = 1, hole, sprites = [], greys = [];
       const rnd = (a, b) => a + Math.random() * (b - a);
 
       // petal sprites, drawn once
@@ -99,7 +102,7 @@
         if (live && parts.length) p.loop(); else if (live) { live = false; box.classList.remove('is-live'); }
       };
 
-      p.wake = () => { if (!parts.length) return; if (!live) { live = true; box.classList.add('is-live'); if (set) p.loop(); } };
+      p.wake = () => { if (!parts.length) return; if (!live) { live = true; box.classList.add('is-live'); } if (set) p.loop(); };
       let last = 0;
 
       p.draw = () => {
@@ -132,29 +135,33 @@
         ctx.save(); ctx.beginPath(); ctx.roundRect(PAD * dpr, PAD * dpr, W * dpr, H * dpr, RAD * dpr); ctx.clip();
         ctx.drawImage(img, PAD * dpr, PAD * dpr, W * dpr, H * dpr);
         ctx.restore();
-        // the photograph around the pointer: a soft mask painted where the pointer goes, fading slowly
+        // the photograph in a soft circle that follows the pointer (eased, so it glides rather than jumps);
+        // its strength eases in quickly and out a little slower, by time, so it reads the same at any frame rate
         {
-          const tg = trail.getContext('2d');
-          tg.globalCompositeOperation = 'destination-out'; tg.fillStyle = 'rgba(0,0,0,.035)'; tg.fillRect(0, 0, trail.width, trail.height);
-          glow *= 0.975;
-          const paint = (pt, amt) => {
-            const x = (pt.x - PAD) * dpr, y = (pt.y - PAD) * dpr, r = REVEAL * dpr;
+          if (tap) { sx = tap.x; sy = tap.y; hold = 0.7; tap = null; }
+          hold = Math.max(0, hold - dt);
+          if (ptr) {
+            if (vis < 0.02) { sx = ptr.x; sy = ptr.y; }
+            else { const k = 1 - Math.exp(-dt * 22); sx += (ptr.x - sx) * k; sy += (ptr.y - sy) * k; }
+          }
+          const want = ptr || hold > 0 ? 1 : 0;
+          vis += (want - vis) * (1 - Math.exp(-dt * (want ? 12 : 8)));
+          if (Math.abs(want - vis) < 0.004) vis = want;
+          if (vis > 0 && photo.complete && photo.naturalWidth) {
+            const e = vis * vis * (3 - 2 * vis);
+            const tg = trail.getContext('2d'), x = (sx - PAD) * dpr, y = (sy - PAD) * dpr, r = REVEAL * dpr;
+            tg.globalCompositeOperation = 'copy';
             const gr = tg.createRadialGradient(x, y, 0, x, y, r);
-            gr.addColorStop(0, `rgba(0,0,0,${amt})`); gr.addColorStop(0.55, `rgba(0,0,0,${amt})`); gr.addColorStop(0.72, `rgba(0,0,0,${amt * 0.6})`); gr.addColorStop(0.88, `rgba(0,0,0,${amt * 0.18})`); gr.addColorStop(1, 'rgba(0,0,0,0)');   // a solid core, the photograph at full strength, feathered only at its rim
-            tg.globalCompositeOperation = 'source-over'; tg.fillStyle = gr; tg.fillRect(x - r, y - r, r * 2, r * 2);
-            glow = 1;
-          };
-          if (ptr && keep > 0) paint(ptr, 1);
-          if (tap) { paint(tap, 1); tap = null; }
-          if (glow > 0.01 && photo.complete && photo.naturalWidth) {
+            gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.55, 'rgba(0,0,0,1)'); gr.addColorStop(0.72, 'rgba(0,0,0,.6)'); gr.addColorStop(0.88, 'rgba(0,0,0,.18)'); gr.addColorStop(1, 'rgba(0,0,0,0)');   // a solid core, feathered only at its rim
+            tg.fillStyle = gr; tg.fillRect(0, 0, trail.width, trail.height);
             const lg = tl.getContext('2d');
             lg.globalCompositeOperation = 'copy'; lg.drawImage(photo, 0, 0, tl.width, tl.height);
             lg.globalCompositeOperation = 'destination-in'; lg.drawImage(trail, 0, 0);
-            // a true cross-fade: the drawing loses what the photograph gains ('lighter' adds the two,
-            // so where both are solid the figure stays solid, and the drawing's hair spikes fade away)
-            ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.drawImage(trail, PAD * dpr, PAD * dpr); ctx.restore();
+            // a true cross-fade: the drawing loses what the photograph gains ('lighter' adds the two)
+            ctx.globalAlpha = e;
+            ctx.globalCompositeOperation = 'destination-out'; ctx.drawImage(trail, PAD * dpr, PAD * dpr);
             ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(tl, PAD * dpr, PAD * dpr);
-            ctx.globalCompositeOperation = 'source-over';
+            ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
           }
         }
         // 2. the petals: a fleck of the picture's grey that opens into a pink petal as it drifts
@@ -173,7 +180,12 @@
         ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
 
         // all home and the pointer gone: back to the still picture
-        if ((!ptr || keep === 0) && !flying.length && glow <= 0.01) { live = false; trail.getContext('2d').clearRect(0, 0, trail.width, trail.height); box.classList.remove('is-live'); p.noLoop(); }
+        // nothing left to move: rest. With the pointer gone and the photograph faded, back to the still picture;
+        // with the pointer resting on it, the last frame stays up until it moves again
+        if (!flying.length && !hold) {
+          if (!ptr && vis === 0) { live = false; box.classList.remove('is-live'); p.noLoop(); }
+          else if (ptr && keep === 0 && vis === 1 && Math.abs(ptr.x - sx) + Math.abs(ptr.y - sy) < 0.5) p.noLoop();
+        }
       };
     });
   }
@@ -184,7 +196,7 @@
   // a mouse scatters petals as it moves and on a press; a finger only on a tap (a click), so a scroll that
   // starts on the portrait never sets it off
   box.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; ptr = local(e); moved = performance.now(); go(); });
-  box.addEventListener('pointerleave', () => { ptr = null; });
+  box.addEventListener('pointerleave', () => { ptr = null; if (sketch && sketch.wake) sketch.wake(); });   // wake it, so the photograph fades out even after a rest
   box.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; burst = local(e); go(); });
   box.addEventListener('click', (e) => { if (e.pointerType === 'mouse') return; burst = local(e); ptr = null; go(); });
 
