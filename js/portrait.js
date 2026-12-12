@@ -171,9 +171,12 @@
   const ready = () => img.complete && img.naturalWidth ? Promise.resolve() : new Promise((r) => img.addEventListener('load', r, { once: true }));
   const go = () => loadP5().then(ready).then(start).then(() => sketch && sketch.wake && sketch.wake()).catch(() => {});
 
-  box.addEventListener('pointermove', (e) => { ptr = local(e); moved = performance.now(); go(); });
+  // a mouse scatters petals as it moves and on a press; a finger only on a tap (a click), so a scroll that
+  // starts on the portrait never sets it off
+  box.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; ptr = local(e); moved = performance.now(); go(); });
   box.addEventListener('pointerleave', () => { ptr = null; });
-  box.addEventListener('pointerdown', (e) => { burst = local(e); if (e.pointerType !== 'mouse') ptr = null; go(); });
+  box.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; burst = local(e); go(); });
+  box.addEventListener('click', (e) => { if (e.pointerType === 'mouse') return; burst = local(e); ptr = null; go(); });
 
   if (fine) (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => loadP5().then(ready).then(start).catch(() => {}), { timeout: 4000 });
 })();

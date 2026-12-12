@@ -45,7 +45,8 @@
     strike(a, out, t + 0.075 + Math.random() * 0.02, k * 1.15, 0.38, 2300, 320); // the key returning
   };
   const PRESSABLE = 'a, button, .card, .tool, input, textarea, select, label, [data-scatter]';
-  document.addEventListener('pointerdown', (e) => { if (e.button === 0 && e.target.closest(PRESSABLE) && !e.target.closest('[data-sound-volume]')) chime(); }, { passive: true });
+  // a mouse only: on a phone or tablet the music plays but taps make no sound
+  document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button === 0 && e.target.closest(PRESSABLE) && !e.target.closest('[data-sound-volume]')) chime(); }, { passive: true });
 
   // ---------- the music: quiet, faded in, looping ----------
   // the music's loudness: the slider beside the speaker sets a level 0-100, heard on a square curve so the
@@ -56,7 +57,19 @@
   const VOL_OF = (l) => 0.12 * (l / 100) ** 2;
   let VOL = VOL_OF(level);
   const music = document.createElement('audio');
-  music.src = 'assets/audio/bgm.m4a'; music.loop = true; music.preload = 'none'; music.volume = 0;
+  music.loop = true; music.preload = 'auto'; music.volume = 0;
+  // the track is kept in the browser's Cache Storage after the first visit, so it is never downloaded
+  // twice; it plays from that copy. Where Cache Storage is missing (a page opened from disk) it loads
+  // straight from the file. Rename the cache when the track changes.
+  const TRACK = 'assets/audio/bgm.m4a', CACHE = 'bgm-v1';
+  const load = async () => {
+    if (!('caches' in window)) throw 0;
+    const cache = await caches.open(CACHE);
+    let res = await cache.match(TRACK);
+    if (!res) { const r = await fetch(TRACK); if (!r.ok) throw 0; await cache.put(TRACK, r.clone()); res = r; }
+    return URL.createObjectURL(await res.blob());
+  };
+  const ready = load().then((url) => { music.src = url; }, () => { music.src = TRACK; });
   music.setAttribute('aria-hidden', 'true'); music.hidden = true;
   document.body.append(music);
   let fading = 0, playing = false;
@@ -72,8 +85,9 @@
   };
   const startMusic = () => {
     if (muted || playing) return;
+    if (!music.src) { ready.then(startMusic); return; }   // still reading the cached copy
     const p = music.play();
-    const ok = () => { playing = true; fadeTo(VOL, 4000); };
+    const ok = () => { playing = true; fadeTo(VOL, 1200); };
     if (p && p.then) p.then(ok, () => {}); else ok();
   };
   // try now; if blocked, try again on each interaction until it plays

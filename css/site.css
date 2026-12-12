@@ -22,7 +22,7 @@ body { transition: background-color 240ms var(--ease), color 240ms var(--ease); 
   color: var(--muted); font-weight: 500;
   transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
-.sidenav__link:hover { color: var(--ink); background: color-mix(in oklab, var(--ink) 6%, transparent); }
+@media (hover: hover) { .sidenav__link:hover { color: var(--ink); background: color-mix(in oklab, var(--ink) 6%, transparent); } }
 .sidenav__foot { margin-top: auto; display: grid; gap: var(--s-3); }
 
 .theme-toggle {
@@ -32,7 +32,7 @@ body { transition: background-color 240ms var(--ease), color 240ms var(--ease); 
   font-weight: 500; cursor: pointer; text-align: left;
   transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
-.theme-toggle:hover { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 8%, transparent); }
+@media (hover: hover) { .theme-toggle:hover { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 8%, transparent); } }
 .theme-toggle:active { transform: translateY(1px); }
 
 /* the top bar exists only where the side nav folds away */
@@ -137,7 +137,7 @@ footer.closing.g2 .close__word { align-self: end; line-height: 1; padding-top: .
   padding: var(--s-3) var(--s-4); border: 1px solid var(--line); border-radius: var(--r-md);
   font-weight: 500; overflow-wrap: anywhere;
 }
-a.contact__item:hover { border-color: var(--accent); }
+@media (hover: hover) { a.contact__item:hover { border-color: var(--accent); } }
 .social { display: inline-flex; align-items: center; gap: var(--s-2); }
 .social .ic { width: 16px; height: 16px; }
 
@@ -210,7 +210,7 @@ a.contact__item:hover { border-color: var(--accent); }
 .dotfield canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .dotfield:not(:has(canvas)) { background: radial-gradient(circle, color-mix(in oklab, var(--accent) 30%, transparent) 1.5px, transparent 1.7px) center / 13px 13px; }
 .close__word .bw { display: inline-block; will-change: transform; }
-.close__word .bw:hover { color: var(--accent); transition: color 200ms var(--ease); }
+@media (hover: hover) { .close__word .bw:hover { color: var(--accent); transition: color 200ms var(--ease); } }
 
 /* ---------------------------------------------------------------- rhythm: sections as tall as what they hold,
    with one even gap between them (the owner's call over the kit's one-section-per-screen) */
@@ -285,11 +285,11 @@ html body .hot { background-image: radial-gradient(var(--hp-r) circle at var(--m
 .btn.hot { --hp-a: .55; --hp-r: 170px; }
 html body .btn--secondary.hot { background-image: none !important; }
 .form .hot { --hp-a: .12; --hp-r: 200px; }
-.card.hot:hover { border-color: rgb(255 45 138 / .35); }
+@media (hover: hover) { .card.hot:hover { border-color: rgb(255 45 138 / .35); } }
 /* links and nav turn the same pink */
 :root { --hot: #e0176f; }
-.footer a:hover, .contact__list a:hover, .btn--secondary:hover { color: var(--hot); }
-.btn--secondary:hover { text-decoration-color: var(--hot); }
+@media (hover: hover) { .footer a:hover, .contact__list a:hover, .btn--secondary:hover { color: var(--hot); } }
+@media (hover: hover) { .btn--secondary:hover { text-decoration-color: var(--hot); } }
 /* "See my experience" stays a plain text link on hover: no tinted box, no border */
 html body .btn--secondary:hover, html body .btn--secondary:active { background: none !important; border-color: transparent !important; }
 /* the sound switch at the foot of the side nav: the Kubai speaker alone */
@@ -333,9 +333,7 @@ html body #about .mo-wh__text, html body #about .mo-wh__text.hot {
 /* Skills: the hardware boards, a short row under the software tools */
 /* a company name that links to its site: plain text with a quiet underline, pink on hover */
 .co-link { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease); }
-.co-link:hover { color: var(--hot); text-decoration-color: var(--hot); }
-/* cards carry no pink: the pointer only bends their surface (Infinity, motion.js) */
-html body .card.hot { background-image: none !important; }
+@media (hover: hover) { .co-link:hover { color: var(--hot); text-decoration-color: var(--hot); } }
 /* side nav: the Kubai icons at the size their detail reads at */
 .sidenav__link .kb { width: 28px; height: 28px; margin-left: -3px; }
 /* phones and tablets: the speaker sits beside the menu button in the top bar */
@@ -396,3 +394,6 @@ html body .footer .contact__list a.contact__item { background-image: none !impor
 @media (max-width: 1199px) {
   .contact__item.is-copied::after { content: "Copied"; margin-left: auto; font-size: 13px; font-weight: 500; color: var(--hot); }
 }
+/* phones: no blue tap highlight from the browser; taps answer with the page's own press states */
+html { -webkit-tap-highlight-color: transparent; }
+* { -webkit-tap-highlight-color: transparent; }

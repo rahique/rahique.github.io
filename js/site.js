@@ -27,7 +27,8 @@
   };
   runtime.palette = palette();
 
-  const insts = hosts.map((host, i) => {
+  // icons are built only as they come near the screen, so a phone does not draw every icon on load
+  const mount = (host, i) => {
     const inst = mountIcon(BY_NAME[host.dataset.kubai], i, host);
     const trigger = host.closest('a, button, article, li, .edu') || host;
     const tone = () => {
@@ -42,11 +43,18 @@
     trigger.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') off(); });
     trigger.addEventListener('focusin', on);
     trigger.addEventListener('focusout', off);
+    // a pointer already over its card when the icon is built
+    if (trigger.matches(':hover') && matchMedia('(hover: hover)').matches) on();
     return inst;
-  });
-  // one theme: light
-  runtime.palette = palette();
-  insts.forEach(go);
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      mount(e.target, hosts.indexOf(e.target));
+    }), { rootMargin: '400px 0px' });
+    hosts.forEach((h) => io.observe(h));
+  } else hosts.forEach(mount);
 
   // ---------- Side nav: a sheet under 1024px ----------
   const menuBtn = document.querySelector('.side-toggle');

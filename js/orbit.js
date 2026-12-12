@@ -41,6 +41,6 @@
   new IntersectionObserver((es) => { on = es.some((e) => e.isIntersecting) && !document.hidden; run(); }).observe(stage);
   document.addEventListener('visibilitychange', () => { on = !document.hidden && stage.getBoundingClientRect().bottom > 0; run(); });
   const card = stage.closest('.tool') || stage;
-  card.addEventListener('pointerenter', () => { target = 2.6; });
+  card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') target = 2.6; });
   card.addEventListener('pointerleave', () => { target = 1; });
 })();

@@ -94,7 +94,7 @@
       if (ptr) { clearTimeout(host._pt); host._pt = setTimeout(() => { ptr = null; kick(); draw(performance.now()); }, 600); }
     });
     host.addEventListener('pointerleave', () => { ptr = null; draw(performance.now()); });
-    field.addEventListener('pointerdown', clickWave);
+    field.addEventListener('click', clickWave);   // a click or a tap, never the start of a scroll
   }
 
   // ---------- Sakura: petals drifting across the hero, nudged by the pointer ----------
@@ -182,7 +182,7 @@
     });
     letters.forEach((el, i) => {
       el.addEventListener('pointerenter', () => { if (fine) jump(i); });
-      el.addEventListener('pointerdown', () => jump(i, 1.4));
+      el.addEventListener('click', () => jump(i, 1.4));
     });
     new IntersectionObserver((entries, io) => {
       if (entries.some((en) => en.isIntersecting)) { io.disconnect(); jump(0, 1.2); }
@@ -194,7 +194,8 @@
   document.querySelectorAll('.tool').forEach((tile) => {
     const logo = tile.querySelector('.ic');
     if (!logo) return;
-    tile.addEventListener('pointerenter', () => {
+    tile.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
       animate(logo, {
         y: [{ to: -10, duration: 180, ease: 'outQuad' }, { to: 0, ease: spring({ bounce: 0.6, duration: 600 }) }],
         rotate: [{ to: -6, duration: 180, ease: 'outQuad' }, { to: 0, ease: spring({ bounce: 0.5, duration: 600 }) }]
@@ -203,57 +204,6 @@
   });
   // ---------- Hot pink under the pointer: cards, buttons and fields glow where the pointer is,
   // and the glow fades slowly once it leaves (the same pink as the portrait's trail) ----------
-  // ---------- Infinity: under the pointer a card's surface bends away, as if pushed off by an unseen
-  // sphere (Gojo's infinity). One SVG displacement filter, a lens map drawn once on a canvas and placed at
-  // the pointer; its strength follows the card's pink glow in and out. Only the card being touched carries it.
-  const infinity = (() => {
-    const LR = 120, NS = 'http://www.w3.org/2000/svg';
-    const c = document.createElement('canvas'); c.width = c.height = 256;
-    const g = c.getContext('2d'), img = g.createImageData(256, 256);
-    for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) {
-      const ux = (x + 0.5) / 128 - 1, uy = (y + 0.5) / 128 - 1, d = Math.hypot(ux, uy), k = (x + y * 256) * 4;
-      // sample nearer the centre than the pixel itself: what is under the lens swells outward, strongest
-      // midway and fading to nothing at the rim, so the edge of the bend has no seam
-      const amt = d < 1 ? Math.sin(Math.PI * d) * (1 - d * d) * 0.95 : 0, nx = d ? ux / d : 0, ny = d ? uy / d : 0;
-      img.data[k] = Math.round(128 - 127 * nx * amt); img.data[k + 1] = Math.round(128 - 127 * ny * amt);
-      img.data[k + 2] = 128; img.data[k + 3] = 255;
-    }
-    g.putImageData(img, 0, 0);
-    // a soft disc over the lens: the bent pixels get a hair of blur there, so their edges read smooth, not stepped
-    const mc = document.createElement('canvas'); mc.width = mc.height = 128;
-    const mg = mc.getContext('2d'), rg = mg.createRadialGradient(64, 64, 0, 64, 64, 64);
-    rg.addColorStop(0, '#fff'); rg.addColorStop(0.7, 'rgba(255,255,255,.9)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
-    mg.fillStyle = rg; mg.fillRect(0, 0, 128, 128);
-    const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true');
-    svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
-    svg.innerHTML = `<filter id="infinity" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feFlood flood-color="rgb(128,128,128)" result="n"/>
-      <feImage href="${c.toDataURL()}" x="0" y="0" width="${LR * 2}" height="${LR * 2}" preserveAspectRatio="none" result="m"/>
-      <feComposite in="m" in2="n" operator="over" result="map"/>
-      <feDisplacementMap in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G" result="d"/>
-      <feGaussianBlur in="d" stdDeviation="0.95" result="soft"/>
-      <feImage href="${mc.toDataURL()}" x="0" y="0" width="${LR * 2}" height="${LR * 2}" preserveAspectRatio="none" result="disc"/>
-      <feComposite in="soft" in2="disc" operator="in" result="lens"/>
-      <feComposite in="lens" in2="d" operator="over"/></filter>`;
-    document.body.append(svg);
-    const fis = svg.querySelectorAll('feImage'), dm = svg.querySelector('feDisplacementMap');
-    const place = (mx, my) => fis.forEach((f) => { f.setAttribute('x', mx - LR); f.setAttribute('y', my - LR); });
-    let active = null;
-    return {
-      set(el, v) {
-        if (window.cardBend && window.cardBend.set(el, v)) { if (active === el) { el.style.filter = ''; active = null; } return; }
-        if (v < 0.02) { if (active === el) { el.style.filter = ''; active = null; } return; }
-        if (active && active !== el) active.style.filter = '';
-        active = el; el.style.filter = 'url(#infinity)';
-        const mx = parseFloat(el.style.getPropertyValue('--mx')) || 0, my = parseFloat(el.style.getPropertyValue('--my')) || 0;
-        place(mx, my);
-        dm.setAttribute('scale', (24 * v).toFixed(2));
-      },
-      move(el) { if (window.cardBend && window.cardBend.move(el) && !active) return; if (active === el) { const mx = parseFloat(el.style.getPropertyValue('--mx')) || 0, my = parseFloat(el.style.getPropertyValue('--my')) || 0; place(mx, my); } }
-    };
-  })();
-
   if (fine) {
     const hosts = document.querySelectorAll('.card, .btn--primary, .contact__list > li, .form :is(input, textarea), .mo-wh__text');
     hosts.forEach((el) => {
@@ -262,7 +212,6 @@
       let raf = 0, v = 0, target = 0;
       const step = () => {
         v += (target - v) * (target > v ? 0.07 : 0.035);
-        if (el.classList.contains('card')) infinity.set(el, v);
         if (target === 0 && v < 0.01) { v = 0; el.style.setProperty('--hp', '0'); raf = 0; return; }
         if (target === 1 && v > 0.995) { v = 1; el.style.setProperty('--hp', '1'); raf = 0; return; }
         el.style.setProperty('--hp', v.toFixed(3));
@@ -270,10 +219,10 @@
       };
       const run = () => { if (!raf) raf = requestAnimationFrame(step); };
       el.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;   // a finger scrolling past leaves no glow behind
         const b = el.getBoundingClientRect();
         el.style.setProperty('--mx', (e.clientX - b.left).toFixed(0) + 'px');
         el.style.setProperty('--my', (e.clientY - b.top).toFixed(0) + 'px');
-        if (el.classList.contains('card')) infinity.move(el);
         target = 1; run();
       });
       el.addEventListener('pointerleave', () => { target = 0; run(); });
