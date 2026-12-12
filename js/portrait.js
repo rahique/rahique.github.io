@@ -1,6 +1,6 @@
-/* Portrait sakura (p5.js): on hover the part of the portrait under the pointer
-   comes apart into sakura petals that drift off on the wind, then fly home and settle
-   back into the picture.
+/* Portrait sakura (p5.js): on hover the drawing gives way to the real photograph
+   (img/rahique-photo.webp, cut to the drawing's exact outline) inside a soft circle around the pointer,
+   fading slowly back to the drawing behind it, while sakura petals peel off and drift away.
    p5 loads only when needed: after idle on a mouse, on the first tap on touch. */
 (() => {
   // the cut-out sampled to 60x138 cells (0 = transparent or floor shadow, 1..24 = grey level), baked in so no pixel read is needed
@@ -21,17 +21,21 @@
 
   // the pointer, in the portrait's own CSS pixels; null when outside
   // the pointer, in the canvas's own CSS pixels; null when outside
-  let ptr = null, burst = null, moved = 0;
+  let ptr = null, burst = null, tap = null, moved = 0;
+  // the photograph the drawing was made from, fetched once the portrait comes alive
+  const photo = new Image(); photo.decoding = 'async';
+  const fetchPhoto = () => { if (!photo.src) photo.src = 'img/rahique-photo.webp'; };
   const local = (e) => { const b = box.getBoundingClientRect(); return { x: e.clientX - b.left + 140, y: e.clientY - b.top + 140 }; };
 
   function start() {
     if (sketch) return;
     sketch = new p5((p) => {
-      // The picture stays whole. Under the pointer its dark parts blush hot pink, and the
-      // pink fades slowly back to black and white; small sakura petals peel off the figure
-      // there and drift away on the breeze, fading out, never coming back.
+      // The picture stays whole. Under the pointer the drawing turns into the photograph it was
+      // drawn from, in a feathered circle that fades slowly back; small sakura petals peel off the
+      // figure there and drift away on the breeze, fading out, never coming back.
       const GX = 30, GY = 69;             // petal grid over the picture
       const R = 100;                      // the pointer's reach
+      const REVEAL = 230;                 // the photograph's circle around the pointer
       const PAD = 140;
       const RAD = parseFloat(getComputedStyle(box).borderRadius) || 0;                   // room around the picture for petals to fly into
       const cells = Uint8Array.from(atob(MAP), (ch) => ch.charCodeAt(0));
@@ -110,6 +114,7 @@
           }
           if (burst) { const d = Math.hypot(pt.hx - burst.x, pt.hy - burst.y); if (d < 110 && Math.random() < 0.5) { emit(pt, burst, (1 - d / 110) * 5 + 1); pt.cool = now + 1; } }
         }
+        if (burst) tap = burst;
         burst = null;
         // drifting: a light breeze to the right, a slow fall, a sway; fade in, then fade out
         for (const f of flying) {
@@ -127,24 +132,29 @@
         ctx.save(); ctx.beginPath(); ctx.roundRect(PAD * dpr, PAD * dpr, W * dpr, H * dpr, RAD * dpr); ctx.clip();
         ctx.drawImage(img, PAD * dpr, PAD * dpr, W * dpr, H * dpr);
         ctx.restore();
-        // hot pink on the dark parts around the pointer, fading slowly behind it
+        // the photograph around the pointer: a soft mask painted where the pointer goes, fading slowly
         {
           const tg = trail.getContext('2d');
-          tg.globalCompositeOperation = 'destination-out'; tg.fillStyle = 'rgba(0,0,0,.02)'; tg.fillRect(0, 0, trail.width, trail.height);
-          glow *= 0.984;
-          if (ptr && keep > 0) {
-            const x = (ptr.x - PAD) * dpr, y = (ptr.y - PAD) * dpr, r = 170 * dpr;
+          tg.globalCompositeOperation = 'destination-out'; tg.fillStyle = 'rgba(0,0,0,.035)'; tg.fillRect(0, 0, trail.width, trail.height);
+          glow *= 0.975;
+          const paint = (pt, amt) => {
+            const x = (pt.x - PAD) * dpr, y = (pt.y - PAD) * dpr, r = REVEAL * dpr;
             const gr = tg.createRadialGradient(x, y, 0, x, y, r);
-            gr.addColorStop(0, 'rgba(255,45,138,.028)'); gr.addColorStop(0.25, 'rgba(255,45,138,.022)'); gr.addColorStop(0.5, 'rgba(255,45,138,.012)'); gr.addColorStop(0.75, 'rgba(255,45,138,.004)'); gr.addColorStop(1, 'rgba(255,45,138,0)');
+            gr.addColorStop(0, `rgba(0,0,0,${amt})`); gr.addColorStop(0.55, `rgba(0,0,0,${amt})`); gr.addColorStop(0.72, `rgba(0,0,0,${amt * 0.6})`); gr.addColorStop(0.88, `rgba(0,0,0,${amt * 0.18})`); gr.addColorStop(1, 'rgba(0,0,0,0)');   // a solid core, the photograph at full strength, feathered only at its rim
             tg.globalCompositeOperation = 'source-over'; tg.fillStyle = gr; tg.fillRect(x - r, y - r, r * 2, r * 2);
             glow = 1;
-          }
-          if (glow > 0.01) {
+          };
+          if (ptr && keep > 0) paint(ptr, 1);
+          if (tap) { paint(tap, 1); tap = null; }
+          if (glow > 0.01 && photo.complete && photo.naturalWidth) {
             const lg = tl.getContext('2d');
-            lg.globalCompositeOperation = 'copy'; lg.drawImage(trail, 0, 0);
-            lg.globalCompositeOperation = 'destination-in'; lg.drawImage(img, 0, 0, tl.width, tl.height);
-            // lighten: pink shows on black and dark grey, barely on the light skin
-            ctx.globalCompositeOperation = 'lighten'; ctx.drawImage(tl, PAD * dpr, PAD * dpr);
+            lg.globalCompositeOperation = 'copy'; lg.drawImage(photo, 0, 0, tl.width, tl.height);
+            lg.globalCompositeOperation = 'destination-in'; lg.drawImage(trail, 0, 0);
+            // a true cross-fade: the drawing loses what the photograph gains ('lighter' adds the two,
+            // so where both are solid the figure stays solid, and the drawing's hair spikes fade away)
+            ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.drawImage(trail, PAD * dpr, PAD * dpr); ctx.restore();
+            ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(tl, PAD * dpr, PAD * dpr);
+            ctx.globalCompositeOperation = 'source-over';
           }
         }
         // 2. the petals: a fleck of the picture's grey that opens into a pink petal as it drifts
@@ -169,7 +179,7 @@
   }
 
   const ready = () => img.complete && img.naturalWidth ? Promise.resolve() : new Promise((r) => img.addEventListener('load', r, { once: true }));
-  const go = () => loadP5().then(ready).then(start).then(() => sketch && sketch.wake && sketch.wake()).catch(() => {});
+  const go = () => (fetchPhoto(), loadP5()).then(ready).then(start).then(() => sketch && sketch.wake && sketch.wake()).catch(() => {});
 
   // a mouse scatters petals as it moves and on a press; a finger only on a tap (a click), so a scroll that
   // starts on the portrait never sets it off
@@ -178,5 +188,5 @@
   box.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; burst = local(e); go(); });
   box.addEventListener('click', (e) => { if (e.pointerType === 'mouse') return; burst = local(e); ptr = null; go(); });
 
-  if (fine) (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => loadP5().then(ready).then(start).catch(() => {}), { timeout: 4000 });
+  if (fine) (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => (fetchPhoto(), loadP5()).then(ready).then(start).catch(() => {}), { timeout: 4000 });
 })();
