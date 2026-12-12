@@ -1,503 +1,300 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>rahique</title>
-    <!-- Required meta tags -->
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <link rel="shortcut icon" href="img/rahique.png" type="image/x-icon" />
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="block" data-theme="light" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rahique Osman: Forward deployed design for product teams</title>
+<meta name="description" content="UX/UI engineer in Cumilla, designing product screens at WA Group and Omuk-Soft and building them in Next.js and Tailwind. Open for freelance projects.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rahique Osman: Forward deployed design for product teams">
+<meta property="og:description" content="Product screens designed in Figma and built in Next.js and Tailwind.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/rahique.png" type="image/png">
+<meta name="theme-color" content="#f6f7f4">
+<link rel="canonical" href="https://rahique.github.io/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f6f7f4; --p-surface: #eceee9; --p-ink: #111318; --p-muted: #464b53;
+  --p-accent: #111318; --p-accent-ink: #f6f7f4; --p-action: #111318; --p-action-ink: #f6f7f4;
+  --p-inv-bg: #111318; --p-inv-surface: #1e2024; --p-inv-ink: #f6f7f4; --p-inv-muted: #959798;
+  --p-inv-accent: #f6f7f4; --p-inv-accent-ink: #111318; --p-inv-action: #f6f7f4; --p-inv-action-ink: #111318;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="assets/lenis/lenis.css">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+</head>
+<body>
+<!-- type: service
+     deal: hero split (photo dealt first; redealt: the only picture is the portrait, no photograph with a calm side),
+     nav: a fixed side nav (the owner's brief; dealt nav-mega set aside), close close-type, footer footer-columns,
+     rhythm space, buttons block, mark stack, grounds none
+     palette: black on a light ground (start.mjs brand)
+     type: Geist (the owner's brief, in place of the dealt schibsted)
+     moments: word-highlight on #about -->
+<a class="skip-link" href="#top">Skip to content</a>
 
-    <!-- Bootstrap CSS -->
-    <link
-      rel="stylesheet"
-      href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
-      integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
-      crossorigin="anonymous"
-    />
-    <link rel="stylesheet" href="css/font.css" />
-    <link rel="stylesheet" href="css/css/all.css" />
-    <link rel="stylesheet" href="css/style.css" />
-    <script src="https://unpkg.com/lucide@latest"></script>
-  </head>
-  <body>
-    <div id="wrapper" class="wrapper">
-      <div class="sidebar-header">
-        <nav class="">
-          <ul class="list-unstyled h6">
-            <li class="nav-item">
-              <a href="#home" class="nav-link">Home</a>
-            </li>
-            <li class="nav-item">
-              <a href="#about" class="nav-link">About</a>
-            </li>
-            <li class="nav-item">
-              <a href="#services" class="nav-link">Services</a>
-            </li>
-            <li class="nav-item">
-              <a href="#skills" class="nav-link">Skills</a>
-            </li>
-            <li class="nav-item">
-              <a href="#education" class="nav-link">Education</a>
-            </li>
-            <li class="nav-item">
-              <a href="#experience" class="nav-link">Experience</a>
-            </li>
-            <!-- <li class="nav-item">
-              <a href="#projects" class="nav-link">Projects</a>
-            </li> -->
-            <!-- <li class="nav-item">
-              <a href="#blogs" class="nav-link">Blogs</a>
-            </li> -->
-            <li class="nav-item">
-              <a href="#contact" class="nav-link">Contact</a>
-            </li>
-          </ul>
-        </nav>
-      </div>
-      <div class="copy-right p-5 text-center">
-        © Copyright 2020 <br />
-        All rights reserved
-      </div>
+<header class="topbar" aria-label="Site">
+  <a class="nav__logo" href="#top"><span class="mark" data-mark="r" aria-hidden="true"></span>Rahique</a>
+  <div class="topbar__end">
+  <div class="sound sound--bar"><button class="sound-toggle sound-toggle--bar" type="button" aria-pressed="false" aria-label="Mute sound" data-sound-toggle><span class="kb" data-kubai="音量" aria-hidden="true"></span></button><input class="sound__vol" type="range" min="0" max="100" step="1" value="54" aria-label="Music volume" data-sound-volume></div>
+  <button class="side-toggle" type="button" aria-expanded="false" aria-controls="sidenav" aria-label="Menu">
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+  </div>
+</header>
+
+<aside class="sidenav" id="sidenav" aria-label="Sections" data-lenis-prevent>
+  <a class="nav__logo sidenav__logo" href="#top"><span class="mark" data-mark="r" aria-hidden="true"></span>Rahique</a>
+  <nav class="sidenav__links" aria-label="Main">
+    <a class="sidenav__link" href="#top"><span class="kb" data-kubai="指南针" aria-hidden="true"></span>Home</a>
+    <a class="sidenav__link" href="#about"><span class="kb" data-kubai="用户" aria-hidden="true"></span>About</a>
+    <a class="sidenav__link" href="#services"><span class="kb" data-kubai="画板" aria-hidden="true"></span>Services</a>
+    <a class="sidenav__link" href="#skills"><span class="kb" data-kubai="代码" aria-hidden="true"></span>Skills</a>
+    <a class="sidenav__link" href="#experience"><span class="kb" data-kubai="文件夹" aria-hidden="true"></span>Experience</a>
+    <a class="sidenav__link" href="#education"><span class="kb" data-kubai="书本" aria-hidden="true"></span>Education</a>
+    <a class="sidenav__link" href="#contact"><span class="kb" data-kubai="邮件" aria-hidden="true"></span>Contact</a>
+  </nav>
+  <div class="sidenav__foot">
+    <div class="sound">
+      <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Mute sound" data-sound-toggle>
+        <span class="kb" data-kubai="音量" aria-hidden="true"></span>
+      </button>
+      <p class="sound__track"><span class="sound__name">Delirious</span><span class="sound__by">JJK</span></p><input class="sound__vol" type="range" min="0" max="100" step="1" value="54" aria-label="Music volume" data-sound-volume>
     </div>
-    <div class="main-wrapper">
-      <div class="main">
-        <a href="#up" class="button btn font-weight-bold"
-          ><i data-lucide="chevron-up"></i
-        ></a>
-        <div id="home" class="header pb-3">
-          <div id="up"></div>
-          <div class="container-fluid">
-            <div class="row px-5 pt-3 d-flex flex-row align-items-center sm-bg">
-              <span class="brand col-5 text-left">
-                <h5 class="brand-name mt-1">Rahique</h5>
-              </span>
-              <div class="col-7">
-                <div class="text-right">
-                  <a
-                    href="https://www.linkedin.com/in/rahiqueosman/"
-                    target="_blank"
-                  >
-                    <button class="hireme-btn">
-                      <i
-                        data-lucide="linkedin"
-                        style="width: 40px; padding: 1px; margin-bottom: 6px"
-                      ></i
-                      >Hire me
-                    </button>
-                  </a>
+  </div>
+</aside>
 
-                  <button id="toggler" class="toggler" onclick="ani()">
-                    <i data-lucide="menu"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <canvas class="sakura" data-sakura aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-6">
+          <h1 id="hero-h">Forward deployed design for product teams</h1>
+          <p class="t-lead">I'm Rahique Osman, a UX/UI engineer in Cumilla. I take a product from the first sketch to finished screens.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#contact">Start a project<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="#experience">See my experience</a>
           </div>
+          <dl class="hero-facts">
+            <div><dt>Working at</dt><dd>WA Group</dd></div>
+            <div><dt>Co-founder of</dt><dd><a class="co-link" href="https://www.omuksoft.com/" target="_blank" rel="noopener">Omuk-Soft</a></dd></div>
+            <div><dt>Studying</dt><dd>CSE</dd></div>
+          </dl>
         </div>
-        <hr />
-
-        <div class="main-home pb-4">
-          <div class="media d-flex flex-row align-items-center">
-            <div class="image-container m-5">
-              <img
-                class="my-image rounded"
-                src="img/rahique-avatar.png"
-                alt=""
-              />
-            </div>
-            <div class="media-body">
-              <div class="home-heading font-weight-bold text-light">
-                Hey, I am <br />Rahique Osman
-              </div>
-              <div>
-                <p style="color: #3deaa4" class="my-3">
-                  —<span class="ml-3">Based in Comilla</span>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <hr id="about" />
-        <div class="mian-aboutme m-5">
-          <div class="aboutme-title">
-            <div class="h4" style="color: #3deaa4">About me</div>
-            <div style="color: #3deaa4">——————</div>
-          </div>
-          <div class="aboutme-main mt-5">
-            <div class="mb-5">
-              <strong class="text-white h5"
-                >I'm Rahique.<br />
-                I am a UXUI Engineer.
-              </strong>
-            </div>
-            <div class="mb-5">
-              <p class="text-light">
-                I’m Rahique,a UXUI Engineer. I’m passionate about technology,
-                design, and building digital products. Currently, I’m learning
-                full-stack development and competitive programming while working
-                on creative projects and growing my skills.
-              </p>
-              <div class="mb-5 mt-">
-                <h5 style="color: #3deaa4">
-                  I am abilable on —
-                  <a
-                    href="https://www.facebook.com/rahiqueosman/"
-                    target="_blank"
-                    ><i class="fb-ico" data-lucide="facebook"></i
-                  ></a>
-
-                  <a
-                    href="https://www.linkedin.com/in/rahiqueosman/"
-                    target="_blank"
-                  >
-                    <i
-                      class="fb-ico"
-                      data-lucide="linkedin"
-                      style="width: 40px; padding: 1px; margin-bottom: 6px"
-                    ></i>
-                  </a>
-                </h5>
-              </div>
-            </div>
-          </div>
-        </div>
-        <hr id="services" />
-        <div class="main-services m-5">
-          <div class="services-title">
-            <div class="h4" style="color: #3deaa4">Services</div>
-            <div style="color: #3deaa4">——————</div>
-          </div>
-          <div class="services-main mt-5">
-            <div class="row">
-              <div class="col-xl-3 col-md-6 col-sm-12 sev-box p-5">
-                <i data-lucide="layout-panel-top" style="color: #3deaa4"></i>
-                <div class="my-3">
-                  <strong class="text-white h4">Web Designing</strong>
-                  <p class="mt-3">
-                    Design any types of business solution website for you.
-                  </p>
-                </div>
-              </div>
-              <div class="col-xl-3 col-md-6 col-sm-12 sev-box p-5">
-                <i data-lucide="squircle-dashed" style="color: #3deaa4"></i>
-                <div class="my-3">
-                  <strong class="text-white h4">UXUI Design</strong>
-                  <p class="mt-3">I do product design. that scales</p>
-                </div>
-              </div>
-              <div class="col-xl-3 col-md-6 col-sm-12 sev-box p-5">
-                <i data-lucide="layout-panel-top" style="color: #3deaa4"></i>
-                <div class="my-3">
-                  <strong class="text-white h4">Web Development</strong>
-                  <p class="mt-3">
-                    Redesign & create custom website to promote your brand.
-                  </p>
-                </div>
-              </div>
-              <div class="col-xl-3 col-md-6 col-sm-12 sev-box p-5">
-                <i data-lucide="paintbrush-vertical" style="color: #3deaa4"></i>
-                <div class="my-3">
-                  <strong class="text-white h4">Brand Design</strong>
-                  <p class="mt-3">I desing timelss brands.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <hr id="skills" />
-        <div class="main-skills m-5">
-          <div class="row">
-            <div class="skill-devtitle col-md-6">
-              <div class="h4" style="color: #3deaa4">Development</div>
-              <div class="mb-5" style="color: #3deaa4">——————</div>
-              <div class="bars">
-                <div class="">
-                  <p class="text-light">Web Design & Development</p>
-                  <section><div class="bar-1"></div></section>
-                </div>
-                <div class="">
-                  <p class="text-light">UXUI Design</p>
-                  <section><div class="bar-2"></div></section>
-                </div>
-                <div class="">
-                  <p class="text-light">Brand Design</p>
-                  <section><div class="bar-3"></div></section>
-                </div>
-              </div>
-            </div>
-            <div class="skill-coding col-md-6">
-              <div class="h4" style="color: #3deaa4">Coding & Software</div>
-              <div class="mb-5" style="color: #3deaa4">——————</div>
-              <div class="bars">
-                <div class="">
-                  <p class="text-light">Figma</p>
-                  <section><div class="bar-5"></div></section>
-                </div>
-                <div class="">
-                  <p class="text-light">Adobe Creative Suite</p>
-                  <section><div class="bar-6"></div></section>
-                </div>
-                <div class="">
-                  <p class="text-light">Tailwid, Nextjs</p>
-                  <section><div class="bar-7"></div></section>
-                </div>
-                <div class="">
-                  <p class="text-light">Express, MongoDB</p>
-                  <section><div class="bar-8"></div></section>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <hr id="education" />
-        <div class="main-education m-5">
-          <div class="education-title">
-            <div class="h4" style="color: #3deaa4">Education</div>
-            <div style="color: #3deaa4">——————</div>
-          </div>
-          <div class="edu-wrapper">
-            <div class="row ml-3">
-              <div class="edu pt-2 col-lg-4 col-md-6 my-5">
-                <div class="circle"></div>
-                <div class="h4 mb-4 text-light">Bachelor of Science</div>
-                <p class="text-muted">Computer Science & Engineering</p>
-                <p class="text-muted">Session : 2024-2028</p>
-                <p class="text-muted">Passing year: ongoing</p>
-                <div class="circle2"></div>
-              </div>
-
-              <div class="edu pt-2 col-lg-4 col-md-6 my-5">
-                <div class="circle"></div>
-                <div class="h4 mb-4 text-light">Higher School Certificate</div>
-                <p class="text-muted">Ispahani Cantonment Public College</p>
-                <p class="text-muted">Session : 2020-2021</p>
-                <p class="text-muted">Passing year: November 2022</p>
-                <div class="circle2"></div>
-              </div>
-              <div class="edu pt-2 col-lg-4 col-md-6 my-5">
-                <div class="circle"></div>
-                <div class="h4 mb-4 text-light">
-                  Secondary School Certificate
-                </div>
-                <p class="text-muted">Chittagong Cantonment Public College</p>
-                <p class="text-muted">Session : 2019-2020</p>
-                <p class="text-muted">Passing year: March 2020</p>
-                <div class="circle2"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <hr id="experience" />
-        <div class="main-experience m-5">
-          <div class="experience-title">
-            <div class="h4" style="color: #3deaa4">Experience</div>
-            <div style="color: #3deaa4">——————</div>
-          </div>
-          <div class="exp-wrapper">
-            <div class="row d-flex flex-row justify-content-center">
-              <div class="exp col-lg-3 col-sm-12 m-5 p-5 rounded">
-                <p class="display-4">UXUI Design</p>
-                <a
-                  class="text-white text-decoration-underline brand-color brand-bg"
-                  href="https://www.collegemastermind.com/"
-                  target="_blank"
-                >
-                  <p>College Master Mind</p></a
-                >
-                <p>
-                  I work on product design at College Mastermind, a US-based
-                  university admissions support company. My focus is on creating
-                  clean, user-friendly interfaces and experiences. I take ideas
-                  from concept to visual design, ensuring that products are
-                  simple, modern, and easy to use.
-                </p>
-              </div>
-              <div class="exp col-lg-3 col-sm-12 m-5 p-5 rounded">
-                <p class="display-4">CO Founder</p>
-                <a
-                  class="text-white text-decoration-underline brand-color brand-bg"
-                  href="https://xenonmind.com"
-                  target="_blank"
-                >
-                  <p>Xenon Mind</p></a
-                >
-                <p>
-                  Co-founder of Xenonmind, product designer and developer
-                  crafting modern digital experiences with a focus on clean
-                  design and scalable technology.
-                </p>
-              </div>
-              <div class="exp col-lg-3 col-sm-12 m-5 p-5 rounded">
-                <p class="display-4">Cohort Leader</p>
-                <a
-                  class="text-white text-decoration-underline brand-color brand-bg"
-                  href="https://www.facebook.com/baiustcomputerclub"
-                  target="_blank"
-                >
-                  <p>BAIUST Engineering Intern</p></a
-                >
-                <p>
-                  Cohort Leader, BAIUST Engineering Intern Program — Leading and
-                  mentoring interns through structured projects, fostering
-                  teamwork, technical growth, and industry-oriented learning.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- <hr id="projects" />
-        <div class="main-project m-5">
-          <div class="project-title">
-            <div class="h4" style="color: #3deaa4">Recent Work</div>
-            <div style="color: #3deaa4">——————</div>
-          </div>
-          <div class="ptoject-wrapper text-center">
-            <div class="row d-flex flex-row justify-content-center text-muted">
-              <div class="col-lg-3 col-sm-12 p-5 m-5">no work yet</div>
-              <div class="col-lg-3 col-sm-12 p-5 m-5">no work yet</div>
-              <div class="col-lg-3 col-sm-12 p-5 m-5">no work yet</div>
-            </div>
-            <div class="row d-flex flex-row justify-content-center text-muted">
-              <div class="col-lg-3 col-sm-12 p-5 m-5">no work yet</div>
-              <div class="col-lg-3 col-sm-12 p-5 m-5">no work yet</div>
-              <div class="col-lg-3 col-sm-12 p-5 m-5">no work yet</div>
-            </div>
-          </div>
-        </div> -->
-        <!-- <hr id="blogs" />
-        <div class="main-blogs m-5">
-          <div class="project-title">
-            <div class="h4" style="color: #3deaa4">Blogs</div>
-            <div style="color: #3deaa4">——————</div>
-          </div>
-          <div class="ptoject-wrapper text-center">
-            <div class="row d-flex flex-row justify-content-center text-muted">
-              <div class="col-lg-3 col-sm-12 p-5 m-5">no blog yet</div>
-              <div class="col-lg-3 col-sm-12 p-5 m-5">no blog yet</div>
-              <div class="col-lg-3 col-sm-12 p-5 m-5">no blog yet</div>
-            </div>
-          </div>
-        </div> -->
-        <hr id="contact" />
-        <div class="contact-main m-5">
-          <div class="row">
-            <div class="col-lg-3 col-sm-12">
-              <div class="contact-title">
-                <div class="h4 text-light">Get in Touch</div>
-                <p class="text-muted">
-                  Feel free to leave a line to contact me
-                </p>
-              </div>
-              <div class="icon-and-info text-muted d-flex flex-column">
-                <div class="my-2">
-                  <i class="mr-2 brand-color" data-lucide="at-sign"></i
-                  ><span> rahiqueosman@gmail.com</span>
-                </div>
-                <div class="my-2">
-                  <i class="mr-2 brand-color" data-lucide="smartphone"></i
-                  ><span> 01873204201</span>
-                </div>
-                <div class="my-2">
-                  <i class="mr-2 brand-color" data-lucide="locate"></i
-                  ><span>Cumilla Cantonment,Cumilla</span>
-                </div>
-              </div>
-            </div>
-
-            <form
-              action="https://formsubmit.co/rahiqueosman@gmail.com"
-              method="POST"
-              class="col-lg-9 col-md-12 mt-3"
-            >
-              <div class="row ml-3">
-                <input
-                  class="col-lg-12 col-sm-12 p-2 form"
-                  type="text"
-                  name="name"
-                  placeholder="Name"
-                  required
-                />
-              </div>
-
-              <div class="row ml-3 mt-3">
-                <input
-                  class="col-lg-12 col-sm-12 p-2 form"
-                  type="email"
-                  name="email"
-                  placeholder="Email"
-                  required
-                />
-              </div>
-              <div class="row ml-3 mt-3">
-                <textarea
-                  class="txt-area col-lg-12 col-sm-12 form pb-5"
-                  name="message"
-                  placeholder="Your Massage"
-                ></textarea>
-                <button
-                  type="submit"
-                  class="col-lg-12 col-sm-12 mt-3 button-cool"
-                >
-                  Send
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-        <hr />
-        <div class="footer">
-          <div class="footer-wrapper m-5">
-            <a class="mx-3" href="https://x.com/rahiqueosman">X</a>
-            <a class="mx-3" href="https://www.linkedin.com/in/rahiqueosman/"
-              >Linkedin</a
-            >
-            <a
-              class="mx-3"
-              href="https://www.facebook.com/rahiqueosman"
-              target="_blank"
-              >Facebook</a
-            >
-          </div>
-          <div class="d-flex flex-row justify-content-center m-5 text-light">
-            Developed by Rahique Osman
+        <div class="hero-visual hero-portrait span-6 start-7">
+          <div class="portrait" data-scatter>
+          <img src="img/rahique-fullbody-shadow.webp" alt="Full-length illustration of Rahique Osman with spiky hair and a black blindfold, hands in pockets, in a black henley and wide black trousers" width="452" height="1044" fetchpriority="high" data-source="client" data-subject="portrait of Rahique Osman">
           </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- Optional JavaScript -->
-    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-    <script
-      src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
-      integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
-      integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
-      integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
-      crossorigin="anonymous"
-    ></script>
-    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
-    <script type="text/javascript">
-      $(document).ready(function () {
-        $('.toggler').click(function () {
-          $('.toggler').toggleClass('active');
-          $('.wrapper').toggleClass('active');
-        });
-      });
-    </script>
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <section class="section statement" id="about" data-moment="word-highlight" aria-label="About">
+    <div class="wrap">
+      <p class="t-label">About</p>
+      <p class="mo-wh__text">I design product screens at WA Group, co-run Omuk-Soft, and handle the technical side of the BAIUST Computer Club. Everything I draw, I build myself, so the design survives<br> <strong>the handoff</strong>.</p>
+      <div class="dotfield" data-dotfield aria-hidden="true"></div>
+    </div>
+  </section>
 
-    <script>
-      lucide.createIcons();
-    </script>
-  </body>
+  <section class="section" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-h">Four services. <span class="muted">Each starts in Figma and ends in a file you can ship.</span></h2>
+      </div>
+      <div class="grid fill services">
+        <article class="card service span-6">
+          <span class="kb kb--lg" data-kubai="画板" aria-hidden="true"></span>
+          <div><h3>Product design</h3>
+          <p>Flows and screens for apps and dashboards, kept in one component library so every new screen matches the last.</p></div>
+        </article>
+        <article class="card service span-6">
+          <span class="kb kb--lg" data-kubai="代码" aria-hidden="true"></span>
+          <div><h3>Creative frontend</h3>
+          <p>Interfaces built in Next.js and Tailwind with the motion and the small details kept, not cut at handoff.</p></div>
+        </article>
+        <article class="card service span-6">
+          <span class="kb kb--lg" data-kubai="印章" aria-hidden="true"></span>
+          <div><h3>Branding</h3>
+          <p>A logo, colours and type that work on a phone screen, a slide and a printed card.</p></div>
+        </article>
+        <article class="card service span-6">
+          <span class="kb kb--lg" data-kubai="应用" aria-hidden="true"></span>
+          <div><h3>App development</h3>
+          <p>Full apps from the first screen to the database, with Node.js, Express and MongoDB behind the interface.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="skills-h">Tools I use. <span class="muted">Two for design, seven for the build, eleven for systems and data, any framework the project needs, and three boards for hardware.</span></h2>
+      </div>
+      <ul class="grid fill tools">
+        <li class="card tool span-4"><img class="ic ic-40 ic-tall" src="assets/icons/figma.webp" alt="" loading="lazy" decoding="async" width="27" height="40"><span class="tool__name">Figma</span><span class="t-label muted">Design</span></li>
+        <li class="card tool span-4"><img class="ic ic-40 " src="assets/icons/adobe-icon.webp" alt="" loading="lazy" decoding="async" width="40" height="35"><span class="tool__name">Adobe Suite</span><span class="t-label muted">Design</span></li>
+        <li class="card tool span-4"><img class="ic ic-40 " src="assets/icons/python.webp" alt="" loading="lazy" decoding="async" width="40" height="40"><span class="tool__name">Python</span><span class="t-label muted">Build</span></li>
+        <li class="card tool span-4"><img class="ic ic-40 " src="assets/icons/c-plusplus.webp" alt="" loading="lazy" decoding="async" width="36" height="40"><span class="tool__name">C++</span><span class="t-label muted">Build</span></li>
+        <li class="card tool span-4"><img class="ic ic-40 " src="assets/icons/javascript.webp" alt="" loading="lazy" decoding="async" width="40" height="40"><span class="tool__name">JavaScript</span><span class="t-label muted">Build</span></li>
+        <li class="card tool span-4"><img class="ic ic-40 " src="assets/icons/typescript.webp" alt="" loading="lazy" decoding="async" width="40" height="40"><span class="tool__name">TypeScript</span><span class="t-label muted">Build</span></li>
+        <li class="card tool span-4"><img class="ic ic-40 ic-wide ic-ink" src="assets/icons/express.webp" alt="" loading="lazy" decoding="async" width="40" height="12"><span class="tool__name">Express</span><span class="t-label muted">Build</span></li>
+        <li class="card tool span-4"><img class="ic ic-40 ic-wide ic-ink" src="assets/icons/gsap.webp" alt="" loading="lazy" decoding="async" width="40" height="15"><span class="tool__name">GSAP</span><span class="t-label muted">Motion</span></li>
+        <li class="card tool span-4"><img class="ic ic-40 ic-ink" src="assets/icons/animedotjs.webp" alt="" loading="lazy" decoding="async" width="40" height="40"><span class="tool__name">anime.js</span><span class="t-label muted">Motion</span></li>
+        <li class="card tool tool--orbit span-12">
+          <div class="tool__text"><span class="tool__name">Framework agnostic</span><span class="t-label muted">React, Next.js, Vue, Nuxt, Svelte, Angular, Astro, Solid, Remix, Qwik, Preact, Gatsby, Alpine.js, Lit</span></div>
+          <div class="orbit" data-orbit aria-hidden="true"><span class="hollow"></span><span class="orbit__fw" title="React"><img src="assets/icons/px/react.png" alt="" loading="lazy" decoding="async" width="56" height="56"></span><span class="orbit__fw" title="Next.js"><img src="assets/icons/px/nextjs.png" alt="" loading="lazy" decoding="async" width="56" height="56"></span><span class="orbit__fw" title="Vue"><img src="assets/icons/px/vue.png" alt="" loading="lazy" decoding="async" width="56" height="56"></span><span class="orbit__fw" title="Nuxt"><img src="assets/icons/px/nuxt.png" alt="" loading="lazy" decoding="async" width="56" height="56"></span><span class="orbit__fw" title="Svelte"><img src="assets/icons/px/svelte.png" alt="" loading="lazy" decoding="async" width="56" height="56"></span><span class="orbit__fw" title="Angular"><img src="assets/icons/px/angular.png" alt="" loading="lazy" decoding="async" width="56" height="56"></span><span class="orbit__fw" title="Astro"><img src="assets/icons/px/astro.png" alt="" loading="lazy" decoding="async" width="56" height="56"></span><span class="orbit__fw" title="Solid"><img src="assets/icons/px/solidjs.png" alt="" loading="lazy" decoding="async" width="56" height="56"></span><span class="orbit__fw" title="Remix"><img src="assets/icons/px/remix.png" alt="" loading="lazy" decoding="async" width="56" height="56"></span><span class="orbit__fw" title="Qwik"><img src="assets/icons/px/qwik.png" alt="" loading="lazy" decoding="async" width="56" height="56"></span><span class="orbit__fw" title="Preact"><img src="assets/icons/px/preact.png" alt="" loading="lazy" decoding="async" width="56" height="56"></span><span class="orbit__fw" title="Gatsby"><img src="assets/icons/px/gatsby.png" alt="" loading="lazy" decoding="async" width="56" height="56"></span><span class="orbit__fw" title="Alpine.js"><img src="assets/icons/px/alpinejs.png" alt="" loading="lazy" decoding="async" width="56" height="56"></span><span class="orbit__fw" title="Lit"><img src="assets/icons/px/lit.png" alt="" loading="lazy" decoding="async" width="56" height="56"></span></div>
+        </li>
+        <li class="card tool span-3"><img class="ic ic-40 ic-land" src="assets/icons/docker.svg" alt="" loading="lazy" decoding="async" width="40" height="29"><span class="tool__name">Docker</span><span class="t-label muted">Containers</span></li>
+        <li class="card tool span-3"><img class="ic ic-40 " src="assets/icons/podman.svg" alt="" loading="lazy" decoding="async" width="40" height="40"><span class="tool__name">Podman</span><span class="t-label muted">Containers</span></li>
+        <li class="card tool span-3"><img class="ic ic-40 " src="assets/icons/linux-tux.svg" alt="" loading="lazy" decoding="async" width="34" height="40"><span class="tool__name">WSL 2</span><span class="t-label muted">Linux on Windows</span></li>
+        <li class="card tool span-3"><img class="ic ic-40 " src="assets/icons/archlinux.svg" alt="" loading="lazy" decoding="async" width="40" height="40"><span class="tool__name">Arch Linux</span><span class="t-label muted">Operating system</span></li>
+        <li class="card tool span-3"><img class="ic ic-40 " src="assets/icons/ubuntu.svg" alt="" loading="lazy" decoding="async" width="40" height="40"><span class="tool__name">Ubuntu</span><span class="t-label muted">Operating system</span></li>
+        <li class="card tool span-3"><img class="ic ic-40 " src="assets/icons/sql.svg" alt="" loading="lazy" decoding="async" width="40" height="40"><span class="tool__name">SQL</span><span class="t-label muted">Query language</span></li>
+        <li class="card tool span-3"><img class="ic ic-40 " src="assets/icons/mysql.svg" alt="" loading="lazy" decoding="async" width="40" height="39"><span class="tool__name">MySQL</span><span class="t-label muted">Database</span></li>
+        <li class="card tool span-3"><img class="ic ic-40 " src="assets/icons/postgres.svg" alt="" loading="lazy" decoding="async" width="39" height="40"><span class="tool__name">PostgreSQL</span><span class="t-label muted">Database</span></li>
+        <li class="card tool span-4"><img class="ic ic-40 " src="assets/icons/supabase.svg" alt="" loading="lazy" decoding="async" width="39" height="40"><span class="tool__name">Supabase</span><span class="t-label muted">Backend</span></li>
+        <li class="card tool span-4"><img class="ic ic-40 " src="assets/icons/neon.svg" alt="" loading="lazy" decoding="async" width="40" height="40"><span class="tool__name">Neon</span><span class="t-label muted">Serverless Postgres</span></li>
+        <li class="card tool span-4"><img class="ic ic-40 ic-tall" src="assets/icons/mongodb.svg" alt="" loading="lazy" decoding="async" width="19" height="40"><span class="tool__name">MongoDB</span><span class="t-label muted">Database</span></li>
+        <li class="card tool span-4"><img class="ic ic-40" src="assets/icons/espressif.svg" alt="" loading="lazy" decoding="async" width="40" height="40"><span class="tool__name">ESP32</span><span class="t-label muted">Wi-Fi microcontroller</span></li>
+        <li class="card tool span-4"><img class="ic ic-40 ic-land" src="assets/icons/arduino.svg" alt="" loading="lazy" decoding="async" width="40" height="27"><span class="tool__name">Arduino</span><span class="t-label muted">Microcontroller</span></li>
+        <li class="card tool span-4"><img class="ic ic-40 ic-tall" src="assets/icons/raspberry-pi.svg" alt="" loading="lazy" decoding="async" width="31" height="40"><span class="tool__name">Raspberry Pi</span><span class="t-label muted">Single-board computer</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="experience-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="experience-h">Roles at WA Group, Omuk-Soft and the BAIUST Computer Club. <span class="muted">Three teams now, and a degree in progress.</span></h2>
+      </div>
+      <div class="grid roles">
+        <article class="card role span-4">
+          <span class="kb kb--md" data-kubai="文档" aria-hidden="true"></span>
+          <p class="t-label muted">UX/UI engineer, present · 2.5 years</p>
+          <h3>WA Group</h3>
+          <p>Designing and building product screens for the group, from the first flow to the shipped interface.</p>
+        </article>
+        <a class="card role span-4" href="https://www.omuksoft.com/" target="_blank" rel="noopener">
+          <span class="kb kb--md" data-kubai="灯泡" aria-hidden="true"></span>
+          <p class="t-label muted">Co-founder</p>
+          <h3>Omuk-Soft</h3>
+          <p>Running the studio's design and front-end work, with the code planned to grow alongside the design.</p>
+        </a>
+        <a class="card role span-4" href="https://www.facebook.com/baiustcomputerclub" target="_blank" rel="noopener">
+          <span class="kb kb--md" data-kubai="用户" aria-hidden="true"></span>
+          <p class="t-label muted">Assistant Secretary, Technical</p>
+          <h3>BAIUST Computer Club</h3>
+          <p>Running the technical side of the club's events, workshops and contests for computer science students.</p>
+        </a>
+      </div>
+      <div class="edu" id="education">
+        <p class="t-label muted edu__title"><span class="kb kb--sm" data-kubai="书本" aria-hidden="true"></span>Education</p>
+        <ol class="edu__list">
+          <li><span class="edu__years">2024 to 2028</span><span class="edu__what">BSc in Computer Science and Engineering</span><span class="edu__where muted">BAIUST, ongoing</span></li>
+          <li><span class="edu__years">2020 to 2022</span><span class="edu__what">Higher Secondary Certificate</span><span class="edu__where muted">Ispahani Cantonment Public College</span></li>
+          <li><span class="edu__years">2019 to 2020</span><span class="edu__what">Secondary School Certificate</span><span class="edu__where muted">Chittagong Cantonment Public College</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing g2" id="contact" aria-labelledby="close-h">
+  <canvas class="sakura" data-sakura aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Start a project</h2>
+        <p>Tell me what you are making. I answer every message myself.</p>
+      </div>
+      <div class="contact">
+        <p class="sr-only" role="status" data-copy-status></p>
+        <ul class="contact__list grid">
+          <li class="span-4"><a class="contact__item" href="mailto:rahiqueosman@gmail.com" data-copy="rahiqueosman@gmail.com" title="Copy the email address"><span class="kb kb--md" data-kubai="邮件" aria-hidden="true"></span><span><span class="t-small muted">Email</span><br>rahiqueosman@<wbr>gmail.com</span></a></li>
+          <li class="span-4"><a class="contact__item" href="tel:+8801873204201" data-copy="+8801873204201" title="Copy the phone number"><span class="kb kb--md" data-kubai="手机" aria-hidden="true"></span><span><span class="t-small muted">Phone</span><br>01873 204201</span></a></li>
+          <li class="span-4"><div class="contact__item" data-copy="Cumilla Cantonment, Cumilla, Bangladesh" role="button" tabindex="0" title="Copy the address"><span class="kb kb--md" data-kubai="定位" aria-hidden="true"></span><span><span class="t-small muted">Based in</span><br>Cumilla Cantonment</span></div></li>
+        </ul>
+        <form class="form" action="https://formsubmit.co/rahiqueosman@gmail.com" method="post" data-endpoint="https://formsubmit.co/ajax/rahiqueosman@gmail.com" data-sent="Your message is in. I will write back by email." novalidate>
+          <input type="hidden" name="_subject" value="New project request from rahique.github.io">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="field"><label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" hidden>Write your name.</p></div>
+          <div class="field"><label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+          <div class="field field--full"><label for="f-msg">About the project</label>
+            <textarea id="f-msg" name="message" rows="4" required aria-describedby="f-msg-err"></textarea>
+            <p class="field__error" id="f-msg-err" hidden>Write a line or two about the project.</p></div>
+          <div class="btn-row field--full"><button class="btn btn--primary" type="submit">Send the message</button></div>
+          <p class="form__status field--full" role="status" data-form-status></p>
+        </form>
+      </div>
+    </div>
+    <div class="closing__links">
+      <p class="close__word" aria-hidden="true" data-bounce-word>Rahique</p>
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="r" aria-hidden="true"></span>Rahique Osman</a>
+          <p class="footer__lede">UX/UI engineer designing and building product screens from Cumilla.</p>
+        </div>
+        <div class="span-3 footer__col"><h3>Pages</h3><ul><li><a href="#services">Services</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Elsewhere</h3><ul>
+          <li><a class="social" href="https://www.linkedin.com/in/rahiqueosman/" target="_blank" rel="noopener"><img class="ic" src="assets/icons/linkedin.svg" alt="" loading="lazy" width="16" height="16">LinkedIn</a></li>
+          <li><a class="social" href="https://x.com/rahiquex" target="_blank" rel="noopener"><img class="ic ic-ink" src="assets/icons/x.svg" alt="" loading="lazy" width="16" height="16">X</a></li>
+          <li><a class="social" href="https://www.instagram.com/rahiquex/" target="_blank" rel="noopener"><img class="ic" src="assets/icons/instagram-icon.svg" alt="" loading="lazy" width="16" height="16">Instagram</a></li>
+          <li><a class="social" href="https://www.facebook.com/rahiqueosman" target="_blank" rel="noopener"><img class="ic" src="assets/icons/facebook.svg" alt="" loading="lazy" width="16" height="16">Facebook</a></li>
+        </ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Rahique Osman</span>
+        <span>Product names and logos are trademarks of their owners.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/kubai/engine.js"></script>
+<script src="assets/kubai/icons.js"></script>
+<script src="assets/lenis/lenis.min.js"></script>
+<script src="js/site.js"></script>
+<script src="assets/anime/anime.umd.min.js"></script>
+<script src="assets/vendor/html-to-image/html-to-image.js" defer></script>
+<script src="js/motion.js"></script>
+<script src="js/bend.js" defer></script>
+<script src="js/portrait.js" defer></script>
+<script src="js/sound.js" defer></script>
+<script src="js/orbit.js" defer></script>
+<script src="js/copy.js" defer></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
 </html>
